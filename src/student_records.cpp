@@ -9,6 +9,7 @@ bool isValidStudentId(string id) {
     // A valid ID should start with an uppercase letter.
     // Hint: You may compare characters directly, such as id[0] >= 'A'.
     return ((id.length() >= 3) && (id[0] >= 'A' && id[0] <= 'Z'));
+    /* Consider using the constant 'DEFAULT_STUDENT_COUNT' defined in the header file*/
 }
 
 bool isValidScore(double score) {
@@ -39,7 +40,7 @@ double calculateAverageScore(const Student students[], int size) {
     // TODO:
     // If the array is null or size is invalid, return 0.0.
     // Otherwise, return the average score.
-    if (size == NULL || size <= 0) return 0;
+    if (students == nullptr || size <= 0) return 0; // Consider using students == nullptr inside of size == NULL
     double sum = 0;
     for (int i = 0; i < size; i++){
         sum += students[i].score;
@@ -51,7 +52,7 @@ double findHighestScore(const Student students[], int size) {
     // TODO:
     // If the array is null or size is invalid, return 0.0.
     // Otherwise, return the highest score.
-    if (size == NULL || size <= 0) return 0;
+    if (students == nullptr || size <= 0) return 0; // Consider using students == nullptr inside of size == NULL
     double highest = students[0].score;
     for (int i = 1; i < size; i++){
         if (students[i].score > highest) highest = students[i].score;
@@ -82,4 +83,5 @@ char determineLetterGrade(double score) {
     else if (score >= 70) return 'C';
     else if (score >= 60) return 'D';
     return 'F';
+    /* Consider using the constants like 'A_MINIMUM' defined in the header file*/
 }

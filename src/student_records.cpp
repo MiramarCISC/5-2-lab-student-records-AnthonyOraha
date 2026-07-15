@@ -78,8 +78,8 @@ char determineLetterGrade(double score) {
     // Return 'D' for scores 60 or higher.
     // Return 'F' otherwise.
     if(score >= A_MINIMUM) return 'A';
-    else if(score >= B_MINIMUM) return 'B';
-    else if(score >= C_MINIMUM) return 'C';
-    else if(score >= D_MINIMUM) return 'D';
+    if(score >= B_MINIMUM) return 'B';
+    if(score >= C_MINIMUM) return 'C';
+    if(score >= D_MINIMUM) return 'D';
     return 'F';
 }
